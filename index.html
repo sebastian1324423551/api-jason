@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cliente Web API JSON</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <h2>Cliente Web con API JSON</h2>
+
+  <div class="url-section">
+    <label for="apiUrl">URL de la API base:</label>
+    <input type="text" id="apiUrl" value="https://jsonplaceholder.typicode.com/users/">
+    
+    <div class="user-selector">
+      <label for="userId">ID de Usuario:</label>
+      <input type="number" id="userId" value="1" min="1">
+      <button class="btn-user" onclick="cargarUsuario()">Cargar Usuario</button>
+      <button class="btn-load" onclick="obtenerTodosUsuarios()">Cargar Todos</button>
+    </div>
+    
+    <div class="button-group">
+      <button class="btn-load" onclick="obtenerDatos()" style="flex: 1;">Cargar Usuario Actual</button>
+      <button onclick="cargarUsuarioAleatorio()" style="flex: 1; background-color: #9b59b6;">Usuario Aleatorio</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <h3 style="margin-bottom: 15px; color: #e94560;">Modificar Datos</h3>
+    
+    <div class="control-row">
+      <label>Campo:</label>
+      <select id="selectClave"><option value="">-- Selecciona un campo --</option></select>
+    </div>
+
+    <div class="control-row">
+      <label>Tipo:</label>
+      <select id="selectTipo">
+        <option value="string">Texto</option>
+        <option value="number">Número</option>
+        <option value="boolean">Booleano</option>
+      </select>
+    </div>
+
+    <div class="control-row">
+      <label>Nuevo valor:</label>
+      <input type="text" id="inputValor" placeholder="Escribe el nuevo valor">
+    </div>
+
+    <button onclick="modificarDato()">Modificar</button>
+    <button class="btn-reset" onclick="resetearDatos()">Resetear</button>
+  </div>
+
+  <div class="grid">
+    <div class="section">
+      <h3>CLIENTE</h3>
+      <pre id="datosOriginales">Esperando datos...</pre>
+      <div class="estado-label">Estado Cliente</div>
+    </div>
+
+    <div class="section">
+      <h3>SERVIDOR</h3>
+      <pre id="datosModificados">Esperando modificaciones...</pre>
+      <div class="estado-label">Estado Servidor</div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
